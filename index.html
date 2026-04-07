@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Sameksha ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  text-align: center;
+  background: linear-gradient(135deg, #ff5f6d, #ffc371);
+  overflow: hidden;
+  color: white;
+}
+
+h1 { font-size: 50px; }
+h2 { font-size: 40px; }
+p { font-size: 28px; }
+
+.container {
+  margin-top: 100px;
+}
+
+button {
+  padding: 18px 35px;
+  font-size: 22px;
+  margin: 15px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+#yes { background: #ff1744; color: white; }
+#no {
+  position: absolute;
+  background: #333;
+  color: white;
+}
+
+.float {
+  position: absolute;
+  font-size: 35px;
+  animation: float 7s linear infinite;
+}
+
+@keyframes float {
+  0% {transform: translateY(0);}
+  100% {transform: translateY(-1000px);}
+}
+
+.fade {
+  animation: fade 1s ease-in-out;
+}
+
+@keyframes fade {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container fade">
+  <h1>✨ HEY SAMEKSHA ❤️</h1>
+  <h2>IS THIS YOU? 😏</h2>
+  <button onclick="start()">YES 😌</button>
+</div>
+
+<script>
+
+// floating fun (food + love)
+let items = ["🍕","🍰","🌹","❤️","🌸","💖","💘"];
+
+setInterval(() => {
+  let el = document.createElement("div");
+  el.className = "float";
+  el.innerHTML = items[Math.floor(Math.random()*items.length)];
+  el.style.left = Math.random() * window.innerWidth + "px";
+  el.style.top = "100%";
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 7000);
+}, 300);
+
+// start
+function start() {
+  document.body.innerHTML = `
+  <div class="container fade">
+    <h1>😏 PROVE IT…</h1>
+    <h2>TELL ME YOUR DOB</h2>
+    <button onclick="wrong()">12 JAN</button>
+    <button onclick="wrong()">5 MARCH</button>
+    <button onclick="correct()">25 OCTOBER 🎯</button>
+    <button onclick="wrong()">8 JULY</button>
+    <button onclick="wrong()">1 DEC</button>
+  </div>`;
+}
+
+function wrong() {
+  alert("😏 WRONG...");
+}
+
+function correct() {
+  nextQ();
+}
+
+// FUNNY + CUTE QUESTIONS
+let questions = [
+"😏 STILL ANGRY… OR JUST ACTING CUTE?",
+"💭 DID YOU MISS ME EVEN A LITTLE?",
+"😂 DO I MAKE YOU SMILE?",
+"🤭 WHEN MY MESSAGE COMES… DO YOU CHECK FAST?",
+"😌 AM I SPECIAL… OR VERY SPECIAL?",
+"❤️ LAST ONE… DO YOU LOVE ME?"
+];
+
+let i = 0;
+
+function nextQ() {
+  if (i < questions.length) {
+    document.body.innerHTML = `
+    <div class="container fade">
+      <h1>${questions[i]}</h1>
+      <button id="yes" onclick="next()">YES ❤️</button>
+      <button id="no" onmouseover="moveNo()">NO 💔</button>
+    </div>`;
+    i++;
+  } else {
+    finalPage();
+  }
+}
+
+function moveNo() {
+  let btn = document.getElementById("no");
+  let x = Math.random() * (window.innerWidth - 120);
+  let y = Math.random() * (window.innerHeight - 120);
+  btn.style.left = x + "px";
+  btn.style.top = y + "px";
+}
+
+function next() {
+  nextQ();
+}
+
+// FINAL PAGE (your style)
+function finalPage() {
+  document.body.innerHTML = `
+  <div class="container fade">
+
+    <h1>💖 FROM YOUR ABHAY TO SAMEKSHA 💖</h1>
+
+    <h1>🌹</h1>
+    <h1>HEY SAMEKSHA…</h1>
+
+    <p>I LOVE YOU MORE THAN YOU CAN IMAGINE ❤️</p>
+
+    <h2>💞 ABHAY ❤️ SAMEKSHA 💞</h2>
+
+    <h1 style="margin-top:30px;">😏 DEKHA… FASS GYI NAA MERE PYAAR ME ❤️</h1>
+
+  </div>`;
+}
+
+</script>
+
+</body>
+</html>
